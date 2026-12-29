@@ -1,0 +1,61 @@
+name: Build & Release DORA APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle 8.8
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.8"
+
+      - name: Write local.properties
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Run Unit Tests & Build APKs
+        run: gradle --no-daemon testDebugUnitTest assembleDebug assembleRelease
+
+      - name: Sign release APK with debug key for easy sideloading
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk DORA-debug.apk
+          if [ -f app/build/outputs/apk/release/app-release-unsigned.apk ]; then
+            KEYSTORE="$HOME/.android/debug.keystore"
+            if [ ! -f "$KEYSTORE" ]; then
+              keytool -genkey -v -keystore "$KEYSTORE" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+            fi
+            BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
+            "$BUILD_TOOLS/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk DORA-release-aligned.apk
+            "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android --out DORA-lite.apk DORA-release-aligned.apk
+          fi
+
+      - name: Upload APK to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ASSETS="DORA-debug.apk"
+          if [ -f DORA-lite.apk ]; then ASSETS="$ASSETS DORA-lite.apk"; fi
+          gh release create "$GITHUB_REF_NAME" $ASSETS \
+            --title "Project DORA $GITHUB_REF_NAME" \
+            --generate-notes
