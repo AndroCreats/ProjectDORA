@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">DORA</string>
+    <string name="accessibility_service_label">DORA Device Control</string>
+    <string name="accessibility_service_description">Allows DORA to read visible screen elements, tap buttons, scroll pages, type text, and verify completed actions strictly when you ask DORA to operate your device. Passwords and financial apps are protected.</string>
+    <string name="notification_channel_agent">DORA Task Execution</string>
+    <string name="notification_channel_agent_desc">Shows live progress and an Emergency Stop button while DORA executes a task.</string>
+    <string name="action_emergency_stop">Stop</string>
+</resources>

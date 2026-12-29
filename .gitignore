@@ -1,0 +1,23 @@
+# Gradle / Android build artifacts
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local environment config
+local.properties
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+.DS_Store
+
+# Keystores / secrets
+*.jks
+*.keystore
+
+# Logs & temp
+*.log
+*.hprof

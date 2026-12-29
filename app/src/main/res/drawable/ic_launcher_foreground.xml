@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Halo ring -->
+    <path
+        android:pathData="M54,54m-29,0a29,29 0,1 1,58 0a29,29 0,1 1,-58 0"
+        android:strokeWidth="2"
+        android:strokeColor="#81D4FA"
+        android:fillColor="#00000000" />
+    <!-- Top sensor antenna -->
+    <path
+        android:pathData="M54,28L54,21"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeColor="#E3F2FD" />
+    <path
+        android:fillColor="#4FC3F7"
+        android:pathData="M54,19m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <!-- Original white futuristic pod body -->
+    <path
+        android:fillColor="#F5FAFF"
+        android:pathData="M34,42C34,34 42,29 54,29C66,29 74,34 74,42L74,64C74,73 66,78 54,78C42,78 34,73 34,64Z" />
+    <!-- Inner visor screen -->
+    <path
+        android:fillColor="#0B2240"
+        android:pathData="M39,46C39,41 44,38 54,38C64,38 69,41 69,46L69,59C69,64 64,67 54,67C44,67 39,64 39,59Z" />
+    <!-- Friendly glowing cyan eyes -->
+    <path
+        android:fillColor="#4FC3F7"
+        android:pathData="M47,51m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path
+        android:fillColor="#4FC3F7"
+        android:pathData="M61,51m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48.2,49.5m-1.3,0a1.3,1.3 0,1 1,2.6 0a1.3,1.3 0,1 1,-2.6 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M62.2,49.5m-1.3,0a1.3,1.3 0,1 1,2.6 0a1.3,1.3 0,1 1,-2.6 0" />
+    <!-- Warm smile wave -->
+    <path
+        android:pathData="M48,59Q54,63.5 60,59"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeColor="#81D4FA"
+        android:fillColor="#00000000" />
+    <!-- Side audio pods -->
+    <path
+        android:fillColor="#42A5F5"
+        android:pathData="M29,49C29,47 31,46 33,46L34,46L34,60L33,60C31,60 29,59 29,57Z" />
+    <path
+        android:fillColor="#42A5F5"
+        android:pathData="M74,46L75,46C77,46 79,47 79,49L79,57C79,59 77,60 75,60L74,60Z" />
+</vector>
